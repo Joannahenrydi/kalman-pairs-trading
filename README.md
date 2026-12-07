@@ -4,6 +4,11 @@
 
 The latest frozen audit rejected all candidates under cost-aware acceptance criteria.
 
+## Key Findings
+
+- **No candidate passed** the cost-aware acceptance criteria in the frozen audit covering 2023 to September 18, 2026.
+- Supported strategy allocation was **zero**, and the simulated account remained in cash. Two candidate pairs were excluded for unsupported split events.
+
 ## Research Question
 
 Can dynamic hedge ratios and cointegration screening identify tradable ETF pairs after costs?
