@@ -1,10 +1,60 @@
 # Kalman Pairs Trading (Paper-First)
 
+## Executive Summary
+
+The latest frozen audit rejected all candidates under cost-aware acceptance criteria.
+
+## Research Question
+
+Can dynamic hedge ratios and cointegration screening identify tradable ETF pairs after costs?
+
+## Mathematical Framework
+
+A one-dimensional Kalman filter updates the hedge ratio online. A rolling spread z-score drives signals.
+
+## Data & Assumptions
+
+Yahoo daily ETF data. Two pairs were excluded for unsupported split events.
+
+## Model Architecture
+
+Cointegration screening feeds dynamic linear models, signal generation and cost-aware acceptance.
+
+## Experimental Design
+
+Train in 2017–2019, validate in 2020–2022 and audit the frozen selection from 2023 to September 18, 2026.
+
+## Results
+
+No candidate cleared acceptance. Supported allocation stayed in cash.
+
+## Validation
+
+The [audit report](reports/2026-09-19/REPORT.md) records the candidate selection and results.
+
+## Failure Analysis
+
+Cost-aware rejection and split-event exclusions are documented in the [candidate results](reports/2026-09-19/search.csv).
+
+## Reproducibility
+
+See [Run in 30 Seconds](#run-in-30-seconds-no-account-or-network-required) and the [audit bundle](reports/2026-09-19/backtest_bundle.zip).
+
+## Limitations
+
+The audit uses daily Yahoo data. Alpaca authenticated market data remain unverified in this study.
+
+## Research Status
+
+**Frozen audit completed.** Candidates rejected.
+
+## Detailed Research Notes
+
 A GitHub-ready research and paper-trading project for U.S. equity pairs. The strategy is based on Jia Yu (2023): it screens pairs for cointegration, updates the hedge ratio online with a one-dimensional Kalman filter, and generates trading signals from a rolling, look-ahead-safe z-score.
 
 > For research purposes only. This project is not financial advice. It sends no orders by default. The Alpaca integration is restricted to `paper=True`; observe paper performance, execution quality, and short-borrow constraints for an extended period before considering any further use.
 
-## Latest: Multi-pair Research and Free API
+### Latest: Multi-pair Research and Free API
 
 Selected **Alpaca Basic / Paper Only** for the next paper-data integration. It requires
 free account API keys; the authenticated feed has not yet been downloaded or tested.
@@ -39,7 +89,7 @@ Published reports contain only this version; older report files have been replac
 The multi-pair model remains separate from paper-order submission. This is daily research,
 not a high-frequency backtest, and minimum-variance hedging does not ensure market-beta neutrality.
 
-## Paper Alignment and Engineering Improvements
+### Paper Alignment and Engineering Improvements
 
 - Core model: `spread = price_y - beta_t * price_x`, with `beta_t` updated by the Kalman filter as new prices arrive.
 - Signals: short the spread when the z-score crosses above `+entry_z`, go long when it crosses below `-entry_z`, and exit when it reverts to `exit_z`.
@@ -48,7 +98,7 @@ not a high-frequency backtest, and minimum-variance hedging does not ensure mark
 - Trading realism: models fees, slippage, maximum holding periods, stop-loss z-scores, per-pair capital limits, data freshness, whole-share quantities, and rollback behavior when paired orders fail.
 - Risks outside the paper's model: live borrow availability, dividends, corporate actions, partial fills, and market impact still require broker-side monitoring.
 
-## Run in 30 Seconds (No Account or Network Required)
+### Run in 30 Seconds (No Account or Network Required)
 
 ```bash
 python -m venv .venv
@@ -71,7 +121,7 @@ Run the paper's Johansen pair-selection procedure on a universe CSV:
 pairs-trader select --csv data/universe.csv
 ```
 
-## Configure Alpaca Paper Trading
+### Configure Alpaca Paper Trading
 
 ```bash
 pip install -e '.[alpaca]'
@@ -85,7 +135,7 @@ pairs-trader paper --x EWA --y EWC --lookback-days 400
 
 The `paper` command performs one decision cycle, making it suitable for GitHub Actions, cron, or another scheduler after the U.S. market closes. By default, the first run records signals only; simulated orders are submitted only when `ALLOW_PAPER_ORDERS=true` is explicitly enabled. Before opening a position, the command checks both existing legs to prevent duplicate entries. If it detects an orphaned leg, it stops and requests manual intervention. The integration follows the official SDK pattern with `TradingClient(..., paper=True)` and obtains market data separately through `StockHistoricalDataClient`.
 
-## Backtesting and Pre-Deployment Checklist
+### Backtesting and Pre-Deployment Checklist
 
 ```bash
 python -m unittest discover -s tests -v
@@ -97,7 +147,7 @@ python -m unittest discover -s tests -v
 4. Keep `ALLOW_PAPER_ORDERS=false` while reviewing logs, then enable simulated orders deliberately.
 5. This repository does not provide a live-trading switch. Any live deployment requires a separate code and risk review.
 
-## Project Structure
+### Project Structure
 
 ```text
 src/pairs_trading/  Strategy, backtesting, data, and broker adapter
@@ -106,7 +156,7 @@ config/default.json Default risk and signal parameters
 .github/workflows/  Continuous integration
 ```
 
-## Reference
+### Reference
 
 Yu, J. (2023). "Cointegration Approach for the Pair Trading Based on the Kalman Filter." In V. Escudero et al. (Eds.), *Proceedings of the 2022 2nd International Conference on Business Administration and Data Science (BADS 2022)*, Atlantis Highlights in Computer Sciences, Vol. 11, pp. 633-642. Atlantis Press. [https://doi.org/10.2991/978-94-6463-102-9_66](https://doi.org/10.2991/978-94-6463-102-9_66)
 
