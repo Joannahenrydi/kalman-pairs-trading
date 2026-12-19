@@ -10,6 +10,10 @@ From 2023 through 18 September 2026, **no candidate qualified**. Two pairs were 
 
 ![Simulated performance under the ETF audit rules](reports/2026-09-19/performance.png)
 
+## [Order book imbalance and passive execution](reports/microstructure/README.md)
+
+A separate ETHUSDT study compares four signals and six execution scenarios. The one-second queue rank IC reached 0.506 in the last eight hours, while simulated back-of-queue fills averaged −0.850 bp markout at zero delay.
+
 ## [Forward simulation and controls](docs/FORWARD.md)
 
 A separate SPY journal records decisions before the next session and reconciles modeled fills after the close. The initial cash row is excluded from forward results.
