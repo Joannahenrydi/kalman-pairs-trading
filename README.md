@@ -1,5 +1,7 @@
 # Kalman ETF pairs | A cost-aware trading audit
 
+The [C++20 matching engine](https://github.com/Joannahenrydi/cpp-limit-order-book) and [market microstructure study](https://github.com/Joannahenrydi/market-microstructure-research) now have independent repositories, tests and releases. The original files remain here for reproducibility.
+
 **Which ETF pairs qualified for simulated trading under the frozen rules?**
 
 From 2023 through 18 September 2026, **no candidate qualified**. Two pairs were excluded because the simulator could not handle their split events.
