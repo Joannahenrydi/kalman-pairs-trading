@@ -10,9 +10,9 @@ from pairs_trading.offline import execute, load, reconcile, replay
 def fixture(tmp_path):
     path = tmp_path/"prices.csv"
     prices = np.r_[np.arange(100.,125.), 80., 81., 82.]
-    pd.DataFrame(dict(symbol="SPY", date=pd.bdate_range("2023-01-03", periods=len(prices)),
-                      open=prices-.5, close=prices, volume=1e7, dividends=0.,
-                      stock_splits=0., capital_gains=0.)).to_csv(path, index=False)
+    pd.DataFrame({"symbol": "SPY", "date": pd.bdate_range("2023-01-03", periods=len(prices)),
+                      "open": prices-.5, "close": prices, "volume": 1e7, "dividends": 0.,
+                      "stock_splits": 0., "capital_gains": 0.}).to_csv(path, index=False)
     return load(path)
 
 

@@ -74,11 +74,11 @@ def replay(x, db):
             raise ValueError("P&L break")
         signal = int(bar.close > bar.average)
         target = int(.5*nav/bar.close)*signal
-        record = dict(day=date, requested=request, qty=qty, status=status, fill=fill,
-                      close=bar.close, distribution=distribution, income=income,
-                      holding=market, execution_move=intraday, slippage=cost, pnl=nav-prev_nav,
-                      shares=held, cash=cash, nav=nav, frictionless=shadow,
-                      signal=signal, next_request=target-held)
+        record = {"day": date, "requested": request, "qty": qty, "status": status, "fill": fill,
+                      "close": bar.close, "distribution": distribution, "income": income,
+                      "holding": market, "execution_move": intraday, "slippage": cost, "pnl": nav-prev_nav,
+                      "shares": held, "cash": cash, "nav": nav, "frictionless": shadow,
+                      "signal": signal, "next_request": target-held}
         records.append(record)
         request, previous, prev_nav = target-held, bar.close, nav
     if not records:

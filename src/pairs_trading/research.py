@@ -165,7 +165,7 @@ def simulate(market, signals, params, start, end, fraction=0.2, capital=100000, 
             if (not np.isfinite(z) or direction * z >= -params.exit
                     or abs(z) >= params.stop or holding >= params.holding):
                 pending = ("exit", 0, 0)
-        elif i < len(data) - 2 and fraction and np.isfinite([z, hedge, edge]).all():
+        elif i < len(data) - 2 and fraction and np.isfinite([z, hedge, edge]).all():  # noqa: SIM102 - keep eligibility and entry filters separate
             if hedge > 0 and params.entry <= abs(z) < params.stop:
                 reverting = i > 0 and np.isfinite(values[i-1, 4]) and abs(z) < abs(values[i-1, 4])
                 if not params.reverting_only or reverting:

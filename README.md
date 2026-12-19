@@ -10,6 +10,10 @@ From 2023 through 18 September 2026, **no candidate qualified**. Two pairs were 
 
 ![Simulated performance under the ETF audit rules](reports/2026-09-19/performance.png)
 
+## [Forward simulation and controls](docs/FORWARD.md)
+
+A separate SPY journal records decisions before the next session and reconciles modeled fills after the close. The initial cash row is excluded from forward results.
+
 ## [Offline execution drill](reports/offline/README.md)
 
 A separate SPY benchmark exercised 135 simulated fills across 483 sessions, with daily P&L reconciliation and restart checks. [Inspect the journal](reports/offline/orders.csv) or run the local monitor. No Kalman orders were released.
