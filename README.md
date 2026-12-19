@@ -10,6 +10,10 @@ From 2023 through 18 September 2026, **no candidate qualified**. Two pairs were 
 
 ![Simulated performance under the ETF audit rules](reports/2026-09-19/performance.png)
 
+## [C++20 price–time matching engine](cpp/README.md)
+
+An independent Python book checks maker priority, partial fills and cancellations against C++ output. A five-level replay tests 2,880 hypothetical market orders on 1,440 ETHUSDT snapshots.
+
 ## [Order book imbalance and passive execution](reports/microstructure/README.md)
 
 A separate ETHUSDT study compares four signals and six execution scenarios. The one-second queue rank IC reached 0.506 in the last eight hours, while simulated back-of-queue fills averaged −0.850 bp markout at zero delay.

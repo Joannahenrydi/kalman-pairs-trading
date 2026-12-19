@@ -1,0 +1,11 @@
+name: C++ book parity
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  differential:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: g++ -std=c++20 -Wall -Wextra -Werror -O1 -g -fsanitize=address,undefined -fno-omit-frame-pointer cpp/main.cpp -o /tmp/book
+      - run: python3 cpp/parity_tests.py /tmp/book
