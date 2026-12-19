@@ -1,57 +1,14 @@
-# Kalman Pairs Trading (Paper-First)
+# Kalman ETF pairs | A cost-aware trading audit
 
-## Executive Summary
+**Which ETF pairs qualified for simulated trading under the frozen rules?**
 
-The latest frozen audit rejected all candidates under cost-aware acceptance criteria.
+From 2023 through 18 September 2026, **no candidate qualified**. Two pairs were excluded because the simulator could not handle their split events.
 
-## Key Findings
+**Decision** — The account stayed in cash. This ETF audit is separate from the earlier equity-pairs paper.
 
-- **No candidate passed** the cost-aware acceptance criteria in the frozen audit covering 2023 to September 18, 2026.
-- Supported strategy allocation was **zero**, and the simulated account remained in cash. Two candidate pairs were excluded for unsupported split events.
+[Reproduce the study](#run-in-30-seconds-no-account-or-network-required) · [Research portfolio](https://github.com/Joannahenrydi)
 
-## Research Question
-
-Can dynamic hedge ratios and cointegration screening identify tradable ETF pairs after costs?
-
-## Mathematical Framework
-
-A one-dimensional Kalman filter updates the hedge ratio online. A rolling spread z-score drives signals.
-
-## Data & Assumptions
-
-Yahoo daily ETF data. Two pairs were excluded for unsupported split events.
-
-## Model Architecture
-
-Cointegration screening feeds dynamic linear models, signal generation and cost-aware acceptance.
-
-## Experimental Design
-
-Train in 2017–2019, validate in 2020–2022 and audit the frozen selection from 2023 to September 18, 2026.
-
-## Results
-
-No candidate cleared acceptance. Supported allocation stayed in cash.
-
-## Validation
-
-The [audit report](reports/2026-09-19/REPORT.md) records the candidate selection and results.
-
-## Failure Analysis
-
-Cost-aware rejection and split-event exclusions are documented in the [candidate results](reports/2026-09-19/search.csv).
-
-## Reproducibility
-
-See [Run in 30 Seconds](#run-in-30-seconds-no-account-or-network-required) and the [audit bundle](reports/2026-09-19/backtest_bundle.zip).
-
-## Limitations
-
-The audit uses daily Yahoo data. Alpaca authenticated market data remain unverified in this study.
-
-## Research Status
-
-**Frozen audit completed.** Candidates rejected.
+![Simulated performance under the ETF audit rules](reports/2026-09-19/performance.png)
 
 ## Detailed Research Notes
 
@@ -76,7 +33,7 @@ research result, not evidence of profitable trading or improved performance.
 Each eligible pair would receive a separate $25,000 sleeve, with at most four disjoint pairs.
 Conditional hedge ratios are reported for research, but rejected candidates receive no funds.
 
-![Current multi-pair performance](reports/2026-09-19/performance.png)
+
 
 - [Current report](reports/2026-09-19/REPORT.md)
 - [All candidate results](reports/2026-09-19/search.csv)
